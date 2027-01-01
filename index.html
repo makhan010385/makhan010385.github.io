@@ -164,6 +164,22 @@
   .cert-card .c-meta { color:var(--text-dim); font-size:.78rem; margin:3px 0 8px; }
   .cert-card .view { font-size:.8rem; font-weight:600; }
 
+  /* ---------- Repositories ---------- */
+  .repo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+  .repo-card {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:12px; padding:16px 18px; transition:.2s; display:block;
+  }
+  .repo-card:hover { background:var(--bg-card-hover); border-color:var(--accent); text-decoration:none; }
+  .repo-card h3 { font-size:.92rem; color:var(--accent); margin-bottom:6px; word-break:break-word; }
+  .repo-card p { color:var(--text-dim); font-size:.8rem; min-height:2.4em; }
+  .repo-card .lang { font-size:.72rem; color:var(--text-dim); }
+  .repo-card .lang i {
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:var(--accent); margin-right:5px;
+  }
+  .repo-loading { text-align:center; color:var(--text-dim); padding:20px; }
+
   /* ---------- Footer ---------- */
   footer {
     margin-top:70px; padding:34px 6%;
@@ -183,6 +199,7 @@
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#publications">Publications</a>
+    <a href="#repositories">Repositories</a>
     <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
   </div>
@@ -432,6 +449,14 @@
   </div>
 </section>
 
+<!-- ================= REPOSITORIES ================= -->
+<section id="repositories">
+  <h2 class="section-title">GitHub Repositories</h2>
+  <div class="repo-grid" id="repoGrid">
+    <div class="repo-loading">Loading repositories…</div>
+  </div>
+</section>
+
 <!-- ================= CERTIFICATES ================= -->
 <!-- HOW TO ATTACH A CERTIFICATE:
      1. Put your certificate file (PDF/JPG/PNG) into the "certificates" folder in this repo
@@ -604,6 +629,28 @@
   </div>
   <p>© 2027 Dr. Makhan Kumbhkar · Indore, India · +91-9009312353</p>
 </footer>
+
+<script>
+// Auto-load all public repositories from GitHub
+(async () => {
+  const grid = document.getElementById('repoGrid');
+  try {
+    const [p1, p2] = await Promise.all([
+      fetch('https://api.github.com/users/makhan010385/repos?per_page=100&page=1&sort=updated').then(r => r.json()),
+      fetch('https://api.github.com/users/makhan010385/repos?per_page=100&page=2&sort=updated').then(r => r.json()),
+    ]);
+    const repos = [...p1, ...p2].filter(r => r.name !== 'makhan010385.github.io');
+    grid.innerHTML = repos.map(r => `
+      <a class="repo-card" href="${r.html_url}" target="_blank" rel="noopener">
+        <h3>${r.name}</h3>
+        <p>${r.description || '—'}</p>
+        <span class="lang"><i></i>${r.language || 'Misc'} · ★ ${r.stargazers_count}</span>
+      </a>`).join('');
+  } catch (e) {
+    grid.innerHTML = '<div class="repo-loading">Could not load repositories — <a href="https://github.com/makhan010385?tab=repositories">view on GitHub</a>.</div>';
+  }
+})();
+</script>
 
 </body>
 </html>
