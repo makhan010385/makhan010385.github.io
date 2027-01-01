@@ -217,6 +217,43 @@
   }
   .repo-loading { text-align:center; color:var(--text-dim); padding:20px; }
 
+  /* ---------- Contact ---------- */
+  .contact-intro {
+    max-width:620px; margin:0 auto 36px; text-align:center;
+    color:var(--text-dim); font-size:.95rem;
+  }
+  .contact-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; max-width:760px; margin:0 auto; }
+  .contact-card {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:14px; padding:26px;
+  }
+  .contact-card h3 { display:flex; align-items:center; gap:10px; font-size:1.05rem; margin-bottom:16px; }
+  .contact-card h3 .c-ic {
+    width:40px; height:40px; border-radius:50%; background:var(--accent-soft);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-card h3 .c-ic svg { width:19px; height:19px; stroke:var(--accent); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .contact-card p { color:var(--text-dim); font-size:.88rem; }
+  .contact-card .c-label { font-size:.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; }
+  .contact-card .c-mail { font-size:1rem; font-weight:600; }
+  .map-btn {
+    display:inline-flex; align-items:center; gap:8px; margin-top:16px;
+    font-size:.82rem; font-weight:600; color:var(--accent);
+    border:1px solid var(--border); border-radius:8px; padding:8px 16px;
+    background:var(--accent-soft); transition:.2s;
+  }
+  .map-btn:hover { border-color:var(--accent); text-decoration:none; }
+  .map-btn svg { width:14px; height:14px; stroke:var(--accent); fill:none; stroke-width:2; }
+  .icon-row { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .icon-btn {
+    width:44px; height:44px; border-radius:50%;
+    background:#1a2340; border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; transition:.2s;
+  }
+  .icon-btn:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .icon-btn img { width:20px; height:20px; }
+  .find-label { font-size:.8rem; font-weight:700; color:var(--text-dim); margin-top:18px; }
+
   /* ---------- Simple lists ---------- */
   .plain-list { list-style:none; }
   .plain-list li {
@@ -266,7 +303,7 @@
     <a class="btn btn-primary" href="https://scholar.google.com/citations?user=kG0MTr8AAAAJ&hl=en&authuser=2">Google Scholar</a>
     <a class="btn btn-ghost" href="https://orcid.org/0000-0001-9241-5331">ORCID</a>
     <a class="btn btn-ghost" href="https://github.com/makhan010385">GitHub</a>
-    <a class="btn btn-ghost" href="mailto:mkumbhcar@yahoo.com">Email</a>
+    <a class="btn btn-ghost" href="mailto:kumbhkar010385@gmail.com">Email</a>
   </div>
 </header>
 
@@ -812,10 +849,48 @@
   </ul>
 </section>
 
-<footer id="contact">
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <p class="contact-intro">
+    The best way to reach me is by email at
+    <a href="mailto:kumbhkar010385@gmail.com"><b>kumbhkar010385@gmail.com</b></a>.
+    The links below include ways to reach me, along with code, publications,
+    and professional profiles.
+  </p>
+  <div class="contact-grid">
+
+    <div class="contact-card">
+      <h3><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Based in</h3>
+      <p>ICAR-NSRI / CDGI<br>Indore, Madhya Pradesh, India</p>
+      <a class="map-btn" href="https://maps.google.com/?q=Indore,Madhya+Pradesh,India" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        View on Map
+      </a>
+    </div>
+
+    <div class="contact-card">
+      <h3><span class="c-ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Reach me</h3>
+      <div class="c-label">Email</div>
+      <a class="c-mail" href="mailto:kumbhkar010385@gmail.com">kumbhkar010385@gmail.com</a>
+      <div class="find-label">Find me on</div>
+      <div class="icon-row">
+        <a class="icon-btn" href="https://github.com/makhan010385" target="_blank" rel="noopener" title="GitHub"><img src="https://cdn.simpleicons.org/github/8b93a7" alt="GitHub"></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/dr-makhan-kumbhkar-postdoc-researcher-44b5361a" target="_blank" rel="noopener" title="LinkedIn"><img src="https://cdn.simpleicons.org/linkedin/8b93a7" alt="LinkedIn"></a>
+        <a class="icon-btn" href="https://scholar.google.com/citations?user=kG0MTr8AAAAJ&hl=en&authuser=2" target="_blank" rel="noopener" title="Google Scholar"><img src="https://cdn.simpleicons.org/googlescholar/8b93a7" alt="Google Scholar"></a>
+        <a class="icon-btn" href="https://orcid.org/0000-0001-9241-5331" target="_blank" rel="noopener" title="ORCID"><img src="https://cdn.simpleicons.org/orcid/8b93a7" alt="ORCID"></a>
+        <a class="icon-btn" href="https://www.scopus.com/authid/detail.uri?authorId=57539535900" target="_blank" rel="noopener" title="Scopus"><img src="https://cdn.simpleicons.org/scopus/8b93a7" alt="Scopus"></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
   <div class="footer-links">
-    <a href="mailto:mkumbhcar@yahoo.com">mkumbhcar@yahoo.com</a>
+    <a href="mailto:kumbhkar010385@gmail.com">kumbhkar010385@gmail.com</a>
     <a href="mailto:makhan@christianeminent.com">makhan@christianeminent.com</a>
+    <a href="https://www.linkedin.com/in/dr-makhan-kumbhkar-postdoc-researcher-44b5361a">LinkedIn</a>
     <a href="https://scholar.google.com/citations?user=kG0MTr8AAAAJ&hl=en&authuser=2">Google Scholar</a>
     <a href="https://orcid.org/0000-0001-9241-5331">ORCID</a>
     <a href="https://github.com/makhan010385">GitHub</a>
