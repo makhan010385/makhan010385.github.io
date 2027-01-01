@@ -38,8 +38,8 @@
   }
   .nav-logo { font-weight:700; font-size:1.05rem; letter-spacing:.3px; }
   .nav-logo span { color: var(--accent); }
-  .nav-links { display:flex; gap:28px; align-items:center; }
-  .nav-links a { color: var(--text-dim); font-size:.9rem; }
+  .nav-links { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color: var(--text-dim); font-size:.88rem; }
   .nav-links a:hover { color: var(--text); text-decoration:none; }
 
   /* ---------- Hero ---------- */
@@ -84,6 +84,10 @@
   section { max-width:880px; margin:0 auto; padding:56px 6% 8px; }
   .section-title {
     text-align:center; font-size:1.7rem; margin-bottom:44px; font-weight:700;
+  }
+  .sub-title {
+    color:var(--accent); font-size:1rem; margin:34px 0 16px; font-weight:700;
+    border-bottom:1px solid var(--border); padding-bottom:8px;
   }
 
   /* ---------- Timeline ---------- */
@@ -145,7 +149,25 @@
   .proj-card h3 { font-size:.98rem; margin-bottom:8px; }
   .proj-card p { color:var(--text-dim); font-size:.84rem; }
 
-  /* ---------- Certificates ---------- */
+  /* ---------- Document lists (publications / patents / books) ---------- */
+  .doc-item {
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:10px; padding:14px 18px; margin-bottom:10px; transition:.2s;
+  }
+  .doc-item:hover { background:var(--bg-card-hover); border-color:#2f3c63; }
+  .doc-num {
+    color:var(--accent); font-weight:700; font-size:.85rem; min-width:30px;
+    padding-top:1px;
+  }
+  .doc-body { flex:1; }
+  .doc-body h4 { font-size:.92rem; font-weight:600; }
+  .doc-body .venue { color:var(--text-dim); font-size:.79rem; margin-top:2px; }
+  .doc-body .venue b { color:var(--accent); font-weight:600; }
+  .doc-links { display:flex; gap:14px; margin-top:6px; flex-wrap:wrap; }
+  .doc-links a { font-size:.78rem; font-weight:600; }
+
+  /* ---------- Cert cards ---------- */
   .cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
   .cert-card {
     background:var(--bg-card); border:1px solid var(--border);
@@ -164,6 +186,21 @@
   .cert-card .c-meta { color:var(--text-dim); font-size:.78rem; margin:3px 0 8px; }
   .cert-card .view { font-size:.8rem; font-weight:600; }
 
+  /* ---------- Collapsible ---------- */
+  details {
+    background:var(--bg-card); border:1px solid var(--border);
+    border-radius:12px; margin-top:18px;
+  }
+  details summary {
+    cursor:pointer; padding:16px 20px; font-weight:600; font-size:.95rem;
+    color:var(--accent); list-style:none;
+  }
+  details summary::before { content:'▸ '; }
+  details[open] summary::before { content:'▾ '; }
+  details summary:hover { color:#60a5fa; }
+  details .details-body { padding:4px 20px 18px; }
+  details .details-body .doc-item { margin-bottom:8px; padding:10px 14px; }
+
   /* ---------- Repositories ---------- */
   .repo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
   .repo-card {
@@ -180,6 +217,18 @@
   }
   .repo-loading { text-align:center; color:var(--text-dim); padding:20px; }
 
+  /* ---------- Simple lists ---------- */
+  .plain-list { list-style:none; }
+  .plain-list li {
+    padding:9px 0 9px 22px; position:relative;
+    color:var(--text-dim); font-size:.87rem;
+    border-bottom:1px solid rgba(35,44,74,.5);
+  }
+  .plain-list li::before {
+    content:'◆'; position:absolute; left:0; color:var(--accent); font-size:.6rem; top:14px;
+  }
+  .plain-list li b { color:var(--text); font-weight:600; }
+
   /* ---------- Footer ---------- */
   footer {
     margin-top:70px; padding:34px 6%;
@@ -195,12 +244,11 @@
   <div class="nav-logo">Makhan <span>Kumbhkar</span></div>
   <div class="nav-links">
     <a href="#experience">Experience</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
     <a href="#publications">Publications</a>
-    <a href="#repositories">Repositories</a>
+    <a href="#patents">Patents</a>
+    <a href="#skills">Skills</a>
     <a href="#certificates">Certificates</a>
+    <a href="#repositories">Repos</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -210,8 +258,8 @@
   <p class="tagline">AI Researcher · Academician · Developer — building intelligent systems for agriculture, healthcare &amp; NLP, with 10+ years in education and 7+ years in machine learning.</p>
   <div class="hero-badges">
     <span class="pill">Postdoctoral Fellow — University of South Florida</span>
-    <span class="pill">HOD &amp; Associate Professor — AI &amp; Data Science</span>
-    <span class="pill">IT Professional — ICAR-NSRI, Indore</span>
+    <span class="pill">HOD &amp; Associate Professor — AI &amp; Data Science, CDGI</span>
+    <span class="pill">Young Professional (IT) — ICAR-NSRI, Indore</span>
     <span class="pill">Visiting Faculty — DAVV, Indore</span>
   </div>
   <div class="btn-row">
@@ -227,7 +275,7 @@
   <div class="stat"><b>39</b><small>Patents</small></div>
   <div class="stat"><b>5</b><small>Copyrights</small></div>
   <div class="stat"><b>3 + 7</b><small>Books &amp; Chapters</small></div>
-  <div class="stat"><b>35+</b><small>FDPs / STTPs</small></div>
+  <div class="stat"><b>35+</b><small>FDPs / Workshops</small></div>
 </div>
 
 <!-- ================= EXPERIENCE ================= -->
@@ -249,32 +297,61 @@
 
     <div class="t-item"><div class="t-card">
       <div class="t-head"><h3>HOD &amp; Associate Professor</h3><span class="t-date">Present</span></div>
-      <div class="t-org">Dept. of Artificial Intelligence &amp; Data Science, Chameli Devi Group of Institutions, Indore</div>
+      <div class="t-org">Dept. of AI &amp; Data Science, Chameli Devi Group of Institutions, Indore</div>
       <p>Leading the AI &amp; Data Science department — curriculum, research supervision, and industry linkage.</p>
     </div></div>
 
     <div class="t-item"><div class="t-card">
-      <div class="t-head"><h3>IT Professional / Researcher</h3><span class="t-date">ICAR</span></div>
-      <div class="t-org">ICAR-NSRI (IISR), Indore</div>
+      <div class="t-head"><h3>Young Professional — IT</h3><span class="t-date">Oct 2022 — Present</span></div>
+      <div class="t-org">National Soybean Research Institute (ICAR-NSRI), Indore</div>
       <p>Developed AI for soybean disease detection, image classification, and a farmer chatbot. Deployed on IIS servers — <a href="https://icar-nsri.res.in/">icar-nsri.res.in</a>.</p>
     </div></div>
 
     <div class="t-item"><div class="t-card">
-      <div class="t-head"><h3>Visiting Faculty</h3><span class="t-date">2016 — Present</span></div>
-      <div class="t-org">School of Data Science &amp; Forecasting / Biotechnology, DAVV · Christian Eminent College, Indore</div>
-      <p>Teaching UG/PG courses in AI, ML, DL, NLP, Python and Java.</p>
+      <div class="t-head"><h3>Data Science Visiting Lecturer</h3><span class="t-date">Oct 2023 — Present</span></div>
+      <div class="t-org">Orlando Academy (CDAC ACTS Authorized Training Centre)</div>
     </div></div>
 
     <div class="t-item"><div class="t-card">
-      <div class="t-head"><h3>Associate Professor / Lecturer</h3><span class="t-date">10+ yrs</span></div>
-      <div class="t-org">Christian Eminent College, Indore</div>
-      <p>A decade of teaching and mentoring in computer science and AI subjects.</p>
+      <div class="t-head"><h3>Adjunct Faculty</h3><span class="t-date">Sep 2022 — Present</span></div>
+      <div class="t-org">Institute of Analytics, USA</div>
     </div></div>
 
     <div class="t-item"><div class="t-card">
-      <div class="t-head"><h3>Developer</h3><span class="t-date">7+ yrs</span></div>
-      <div class="t-org">Academic &amp; Healthcare AI Systems</div>
-      <p>Built and deployed production AI applications with Flask, Streamlit and Flutter.</p>
+      <div class="t-head"><h3>Visiting Lecturer — School of Biotechnology</h3><span class="t-date">Aug 2022 — Present</span></div>
+      <div class="t-org">Devi Ahilya Vishwavidyalaya, Indore</div>
+    </div></div>
+
+    <div class="t-item"><div class="t-card">
+      <div class="t-head"><h3>Visiting Lecturer — School of Data Science</h3><span class="t-date">Feb 2020 — Present</span></div>
+      <div class="t-org">Devi Ahilya Vishwavidyalaya, Indore</div>
+    </div></div>
+
+    <div class="t-item"><div class="t-card">
+      <div class="t-head"><h3>Faculty (Full-time → Visiting)</h3><span class="t-date">Feb 2012 — May 2023</span></div>
+      <div class="t-org">Christian Eminent College, Academy of Management Professional Education &amp; Research, Indore</div>
+      <p>10+ years teaching UG/PG courses in AI, ML, DL, NLP, Python and Java. Full-time 2012–2022, visiting 2022–23.</p>
+    </div></div>
+
+    <div class="t-item"><div class="t-card">
+      <div class="t-head"><h3>Visiting Lecturer</h3><span class="t-date">Sep 2022</span></div>
+      <div class="t-org">Prestige Institute of Management and Research, Indore</div>
+    </div></div>
+
+    <div class="t-item"><div class="t-card">
+      <div class="t-head"><h3>Full Stack Developer (Part-time)</h3><span class="t-date">Feb 2019 — Jun 2022</span></div>
+      <div class="t-org">InstaDotAnalytics</div>
+      <p>Built academic and healthcare AI systems using Flask, Streamlit and Flutter.</p>
+    </div></div>
+
+    <div class="t-item"><div class="t-card">
+      <div class="t-head"><h3>Guest Lecturer</h3><span class="t-date">Jan 2011 — Sep 2011</span></div>
+      <div class="t-org">Government Holkar Science College, Indore</div>
+    </div></div>
+
+    <div class="t-item"><div class="t-card">
+      <div class="t-head"><h3>Software Developer</h3><span class="t-date">2010 — 2011</span></div>
+      <div class="t-org">League IT Solutions, Noida</div>
     </div></div>
 
   </div>
@@ -362,91 +439,159 @@
   <h2 class="section-title">Major Projects</h2>
   <div class="proj-grid">
     <div class="proj-card"><h3>FactCheckBERT</h3><p>Ensemble NLP system for healthcare misinformation detection.</p></div>
-    <div class="proj-card"><h3>Waterborne Disease Prediction</h3><p>Deep learning models for forecasting waterborne disease outbreaks.</p></div>
+    <div class="proj-card"><h3>Waterborne Disease Prediction</h3><p>Deep learning–based disease forecasting.</p></div>
     <div class="proj-card"><h3>EEG / ECG Disease Prediction</h3><p>Signal-based disease diagnosis using machine learning.</p></div>
     <div class="proj-card"><h3>PAN Fraud Detection</h3><p>Document verification using computer vision + OCR.</p></div>
     <div class="proj-card"><h3>Facial Emotion Recognition</h3><p>Real-time emotion classification from facial imagery.</p></div>
     <div class="proj-card"><h3>Farmer Chatbot</h3><p>AI advisory assistant for soybean growers — ICAR-NSRI.</p></div>
   </div>
+
+  <details>
+    <summary>All 28 ML / DL Projects</summary>
+    <div class="details-body">
+      <ul class="plain-list">
+        <li><b>Automatic Number Plate Recognition</b> — OpenCV + Tesseract OCR for vehicle plate detection.</li>
+        <li><b>Face &amp; Hand Landmarks Detection</b> — MediaPipe holistic landmark model.</li>
+        <li><b>Visual Similarity Recommendation System</b> — Python-based product recommendation.</li>
+        <li><b>Deep Style Web App</b> — Transfer-learning neural style transfer.</li>
+        <li><b>Celebrity Face Recognition</b> — face_recognition + OpenCV.</li>
+        <li><b>PAN Card Fraud Detection</b> — CV-based document tamper detection.</li>
+        <li><b>Fake News Classifier</b> — Neural networks on Kaggle dataset (Keras).</li>
+        <li><b>Cartoonify Image</b> — ML image-to-cartoon transformation.</li>
+        <li><b>Emojify</b> — CNN facial-emotion → emoji mapping.</li>
+        <li><b>Loan Prediction</b> — Loan eligibility classifier.</li>
+        <li><b>Housing Price Prediction</b> — Boston housing regression.</li>
+        <li><b>MNIST Digit Classification</b> — CNN handwritten digit recognition.</li>
+        <li><b>Stock Price Prediction</b> — Time-series market forecasting.</li>
+        <li><b>Fake News Detection</b> — ML + NLP pipeline.</li>
+        <li><b>Music Genre Classification</b> — Audio genre classifier.</li>
+        <li><b>Bitcoin Price Predictor</b> — Crypto price forecasting.</li>
+        <li><b>Uber Data Analysis</b> — 4.5M NYC pickup visualization.</li>
+        <li><b>Personality Prediction</b> — MBTI typing from social-media posts.</li>
+        <li><b>Credit Card Fraud Detection</b> — Transaction anomaly detection.</li>
+        <li><b>Sign Language Recognition</b> — Sign detector for accessibility.</li>
+        <li><b>Customer Segmentation</b> — Purchase-history clustering.</li>
+        <li><b>Sentiment Analysis</b> — ML + DL emotion classification.</li>
+        <li><b>Speech Emotion Recognition</b> — Audio emotion classification.</li>
+        <li><b>Grocery Recommendation</b> — Collaborative filtering.</li>
+        <li><b>Movie Recommendation System</b> — Content-based recommenders.</li>
+        <li><b>License Plate Recognition</b> — Traffic/security scanning app.</li>
+        <li><b>Fake Content Web Scraper</b> — Snopes-style fact-check scraping app.</li>
+      </ul>
+    </div>
+  </details>
 </section>
 
 <!-- ================= PUBLICATIONS ================= -->
 <section id="publications">
   <h2 class="section-title">Publications</h2>
-  <div class="cert-grid">
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
-      <div>
-        <h3>Comparative Analysis of Machine Learning Models for Fake Content Detection</h3>
-        <div class="issuer">Journal of Data Acquisition and Processing</div>
-        <div class="c-meta">Vol. 38(1) · 2023</div>
-        <a class="view" href="publications/comparative-analysis-fake-content-2023.pdf">View Paper →</a>
-      </div>
-    </div>
+  <div class="doc-item"><span class="doc-num">1</span><div class="doc-body"><h4>Design and Implementation of Web Scrapper for Fact-Checking Website</h4><div class="venue"><b>RAMSITA-2025</b> — Springer</div></div></div>
+  <div class="doc-item"><span class="doc-num">2</span><div class="doc-body"><h4>LSSS-System: Fake Content Detection Using Linguistic Features</h4><div class="venue"><b>ICTBIG-2024</b> — IEEE</div></div></div>
+  <div class="doc-item"><span class="doc-num">3</span><div class="doc-body"><h4>Data Analytics for Fake Content Detection on Web</h4><div class="venue"><b>IDBA-2024</b> — Springer</div><div class="doc-links"><a href="publications/springer-chapter-fake-content.pdf">View Chapter →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">4</span><div class="doc-body"><h4>An Expert System for Detecting Fake Content Using Machine Learning and Deep Learning Model</h4><div class="venue"><b>iBCD-2024</b> — Springer</div><div class="doc-links"><a href="publications/expert-system-fake-content.pdf">View Paper →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">5</span><div class="doc-body"><h4>Sentimental Analysis of ICAR-IISR Indore YouTube Channel using Lexicon-Based Approaches</h4><div class="venue"><b>Soybean Research</b> 21(2): 1-13 · 2023</div></div></div>
+  <div class="doc-item"><span class="doc-num">6</span><div class="doc-body"><h4>An Ensemble Model for Assessing Fake and Real Web Content on the Real Dataset</h4><div class="venue"><b>Fuzzy Systems and Soft Computing</b> 19:1 · 2024 · UGC Care</div><div class="doc-links"><a href="publications/ensemble-fake-web-content-2024.pdf">View Paper →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">7</span><div class="doc-body"><h4>Fake News Detection: State-of-the-Art Approaches, Challenges and Research Directions</h4><div class="venue"><b>Science &amp; Technology Journal</b> 10(2) · 2022 · UGC Care</div><div class="doc-links"><a href="publications/fake-news-detection-stj-2022.pdf">View Paper →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">8</span><div class="doc-body"><h4>Fake Content Analysis on the Different Existing Dataset Using Machine Learning</h4><div class="venue"><b>Fuzzy Systems and Soft Computing</b> 16:2 · 2021 · UGC Care</div></div></div>
+  <div class="doc-item"><span class="doc-num">9</span><div class="doc-body"><h4>An Expert System for Detecting Fake and Real Website URL Using Machine Learning Approaches</h4><div class="venue"><b>Science &amp; Technology Journal</b> 8(2) · 2020 · UGC Care</div><div class="doc-links"><a href="publications/expert-system-fake-url-stj-2020.pdf">View Paper →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">10</span><div class="doc-body"><h4>Compare ML Models to Improve Twitter Fake News Discovery and Verification</h4><div class="venue"><b>ICCAMS 2023</b> — IEEE</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/10525839/">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">11</span><div class="doc-body"><h4>DETR-DC5 Approaches for Improved Spatial Object Detection in Satellite Imagery</h4><div class="venue"><b>ICCEBS 2023</b> — IEEE</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/10448599">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">12</span><div class="doc-body"><h4>Geospatial Object Detection in Hyperspectral Imagery using Spectral-Spatial Networks</h4><div class="venue"><b>ICCEBS 2023</b> — IEEE</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/10449075">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">13</span><div class="doc-body"><h4>Integration of Machine Learning and Computer Vision to Detect and Prevent the Crime</h4><div class="venue"><b>ICCAMS 2023</b> — IEEE</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/10526105">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">14</span><div class="doc-body"><h4>Dimensional Reduction Method based on Big Data Techniques for Large Scale Data</h4><div class="venue"><b>IEEE ICICACS 2023</b></div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/10100261">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">15</span><div class="doc-body"><h4>Comparative Analysis of Machine Learning Models for Fake Content Detection</h4><div class="venue"><b>Journal of Data Acquisition and Processing</b> · 2023 · Scopus</div><div class="doc-links"><a href="publications/comparative-analysis-fake-content-2023.pdf">View Paper →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">16</span><div class="doc-body"><h4>Delay Tolerant and Energy Reduced Task Allocation in IoT with Cloud Systems</h4><div class="venue"><b>IIHC 2022</b> — IEEE · DOI: 10.1109/IIHC55949.2022.10060362</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/10060362">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">17</span><div class="doc-body"><h4>Fake News Detection: State-of-Art Approaches, Challenges and Research Directions</h4><div class="venue"><b>JETIR</b></div><div class="doc-links"><a href="https://www.jetir.org/view?paper=JETIR1810B10">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">18</span><div class="doc-body"><h4>Evaluation of Block-Chain Transaction Accuracy using Neural Network Model</h4><div class="venue"><b>ICACITE 2022</b> — IEEE · DOI: 10.1109/ICACITE53722.2022.9823465</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/9823465">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">19</span><div class="doc-body"><h4>Artificial Intelligence Assisted IoT Data Intrusion Detection</h4><div class="venue"><b>ICCCT 2021</b> — IEEE · DOI: 10.1109/ICCCT53315.2021.9711795</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/9711795">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">20</span><div class="doc-body"><h4>Investigating the Role of Block Chain to Secure Identity in IoT for Industrial Automation</h4><div class="venue"><b>ICACITE 2022</b> — IEEE</div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/9823763">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">21</span><div class="doc-body"><h4>Big Data Architecture for Network Security</h4><div class="venue"><b>Wiley Data and Cybersecurity</b></div><div class="doc-links"><a href="https://ieeexplore.ieee.org/document/9823023">IEEE Xplore →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">22</span><div class="doc-body"><h4>Creating Virtual Doctors by Deploying the Deep Learning Model for Identifying Pneumonia Disease using Chest X-Ray</h4><div class="venue"><b>International Journal of Health Sciences</b> 6(2) · 2022</div><div class="doc-links"><a href="https://sciencescholar.us/journal/index.php/ijhs/article/view/8354">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">23</span><div class="doc-body"><h4>Study on Well Designed Irrigation System through Applying IoT Designed in Reflection of Crop Field</h4><div class="venue"><b>Design Engineering</b></div><div class="doc-links"><a href="http://thedesignengineering.com/index.php/DE/article/view/7679">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">24</span><div class="doc-body"><h4>Expert System: Empirical Add-ons to Artificial Intelligence</h4><div class="venue"><b>Juni Khyat</b> 10(6) · 2020 · UGC Care</div><div class="doc-links"><a href="https://junikhyatjournal.com/no_13_jun_20/76.pdf">PDF →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">25</span><div class="doc-body"><h4>Detection of Maize Disease Using Random Forest Classification Algorithm</h4><div class="venue"><b>Turkish Journal of Computer and Mathematics Education (TURCOMAT)</b></div><div class="doc-links"><a href="https://turcomat.org/index.php/turkbilmat/article/view/3141">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">26</span><div class="doc-body"><h4>Survey of Data Mining in Cloud Computing Environment</h4><div class="venue"><b>JETIR</b> · ISSN 2349-5162</div><div class="doc-links"><a href="https://www.isroset.org/pub_paper/IJSRCSE/ISROSET-IJSRCSE-001513.pdf">PDF →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">27</span><div class="doc-body"><h4>Survey Paper on Big Data Processing and Technologies</h4><div class="venue"><b>Global Journal of Engineering Science and Research</b></div><div class="doc-links"><a href="https://www.jetir.org/papers/JETIR1903866.pdf">PDF →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">28</span><div class="doc-body"><h4>An Analysis on Use of Big Data in Cloud Computing Environment</h4><div class="venue"><b>Global Journal of Engineering Science and Research</b></div><div class="doc-links"><a href="https://rb.gy/zb77p">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">29</span><div class="doc-body"><h4>Cloud Computing Security Issues and Challenges</h4><div class="venue"><b>IJSRCSE</b> · ISSN 2320-7639</div><div class="doc-links"><a href="https://rb.gy/0nkyx">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">30</span><div class="doc-body"><h4>Security Analyzing in Unix for Cloud Computing Environment</h4><div class="venue"><b>IJIRCCE</b> · ISSN 2320-9801</div></div></div>
+  <div class="doc-item"><span class="doc-num">31</span><div class="doc-body"><h4>Cloud Based College Management Information System for Autonomous Institute</h4><div class="venue"><b>IRJET</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">32</span><div class="doc-body"><h4>Analysis of Cloud Computing in Higher Education</h4><div class="venue"><b>IJARCSSE</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">33</span><div class="doc-body"><h4>Security in Cloud Environment</h4><div class="venue"><b>IJSRCSE</b></div><div class="doc-links"><a href="https://www.isroset.org/journal/IJSRCSE/full_paper_view.php?paper_id=137">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">34</span><div class="doc-body"><h4>Performance Improvement of Software as a Service and Platform as a Service in Cloud Computing Solution</h4><div class="venue"><b>IJSRCSE</b></div><div class="doc-links"><a href="https://isroset.org/pub_paper/IJSRCSE/ISROSET-IJSRCSE-001193.pdf">PDF →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">35</span><div class="doc-body"><h4>Analysis of Cloud Computing Security Issues in Software as a Service</h4><div class="venue"><b>IJSRCSE</b></div><div class="doc-links"><a href="https://www.isroset.org/journal/IJSRCSE/full_paper_view.php?paper_id=136">View →</a></div></div></div>
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
-      <div>
-        <h3>Data Analytics for Fake Content Detection on Web</h3>
-        <div class="issuer">Springer — Book Chapter</div>
-        <div class="c-meta">Business Intelligence, Computational Mathematics &amp; Data Analytics</div>
-        <a class="view" href="publications/springer-chapter-fake-content.pdf">View Chapter →</a>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
-      <div>
-        <h3>An Ensemble Model for Assessing Fake and Real Web Content</h3>
-        <div class="issuer">Fuzzy Systems and Soft Computing</div>
-        <div class="c-meta">Vol. 19(1) · 2024</div>
-        <a class="view" href="publications/ensemble-fake-web-content-2024.pdf">View Paper →</a>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
-      <div>
-        <h3>Fake News Detection: State-of-Art Approaches, Challenges and Research Directions</h3>
-        <div class="issuer">Science and Technology Journal (STJ)</div>
-        <div class="c-meta">Vol. 10(2) · 2022</div>
-        <a class="view" href="publications/fake-news-detection-stj-2022.pdf">View Paper →</a>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
-      <div>
-        <h3>An Expert System for Detecting Fake and Real Website URL Using Machine Learning</h3>
-        <div class="issuer">Science and Technology Journal (STJ)</div>
-        <div class="c-meta">Vol. 8(2) · 2020</div>
-        <a class="view" href="publications/expert-system-fake-url-stj-2020.pdf">View Paper →</a>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
-      <div>
-        <h3>An Expert System for Detecting Fake Content Using Machine Learning and Deep Learning</h3>
-        <div class="issuer">DAVV, Indore</div>
-        <div class="c-meta">With Dr. Shraddha Masih &amp; Seema Kamble</div>
-        <a class="view" href="publications/expert-system-fake-content.pdf">View Paper →</a>
-      </div>
-    </div>
-
-  </div>
+  <div class="sub-title">Conference Papers</div>
+  <div class="doc-item"><span class="doc-num">C1</span><div class="doc-body"><h4>Analysis of Cloud Computing Technology for E-Government</h4><div class="venue"><b>NET-ITM-III 2015</b>, Indore</div></div></div>
+  <div class="doc-item"><span class="doc-num">C2</span><div class="doc-body"><h4>Performance Improvement of SaaS and PaaS in Cloud Computing</h4><div class="venue"><b>NET-ITM-III 2013</b></div></div></div>
 </section>
 
-<!-- ================= RESEARCH ================= -->
-<section>
-  <h2 class="section-title">Research &amp; Recognition</h2>
-  <div class="proj-grid">
-    <div class="proj-card"><h3>Funded Research</h3><p>Proposal writing for BIRAC, CSIR, DBT, ICAR, ICMR, ICSSR (Govt. of India). Co-Investigator on a UGC-approved funded project.</p></div>
-    <div class="proj-card"><h3>Peer Review &amp; Memberships</h3><p>Reviewer — IEEE, IJERT, IJATCA. Member — IAENG, APAIA, IARDO. TPC member at IEEE international conferences.</p></div>
-    <div class="proj-card"><h3>Awards</h3><p>Young Researcher Award — Maa Shakumbari Trust. Environmental Protection Award — Global Foundation &amp; DAVV.</p></div>
-    <div class="proj-card"><h3>Training &amp; Outreach</h3><p>35+ FDPs at IITs / AICTE-STTP / IEEE (AI, IoT, R, Drones, LLMs). Guest talks &amp; corporate training in Python, LaTeX, R, Java.</p></div>
-  </div>
+<!-- ================= PATENTS ================= -->
+<section id="patents">
+  <h2 class="section-title">Patents &amp; Intellectual Property</h2>
+
+  <div class="doc-item"><span class="doc-num">2020</span><div class="doc-body"><h4>A Technique for Traffic Prediction and Congestion Control in IoT Networks using Machine Learning</h4><div class="venue">Australian Patent <b>2020102637</b></div><div class="doc-links"><a href="http://pericles.ipaustralia.gov.au/ols/auspat/quickSearch.do?queryString=2020102637">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2020</span><div class="doc-body"><h4>A System and Method for Analyzing Dynamic Out-of-Home Advertising Based on Real-Time Viewers Biometric Information</h4><div class="venue">Indian Patent <b>202141023045</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>A System for Consumption of Backdraft Force Energy from Train Stations</h4><div class="venue">Indian Patent <b>202141020637</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>A System and Method for Mining Traffic Patterns of IoT Devices in Edge Networks</h4><div class="venue">Indian Patent <b>202141031766</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>IoT Based Production of Environment Friendly Bio-Fuel from Renewable Resources</h4><div class="venue">Australian Patent <b>2021104265</b></div><div class="doc-links"><a href="http://pericles.ipaustralia.gov.au/ols/auspat/applicationDetails.do?applicationNo=2021104265">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>Utility Based Web Content Mining Approaches</h4><div class="venue">Australian Patent <b>2021105407</b></div><div class="doc-links"><a href="http://pericles.ipaustralia.gov.au/ols/auspat/applicationDetails.do?applicationNo=2021105407">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>An IoT Based System for Emergency Healthcare</h4><div class="venue">Indian Patent <b>202111049864</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>Methodology for Implementation Online Classroom Platform Learning Technique</h4><div class="venue">Indian Patent <b>202211002249</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>Machine Learning Approach to Validate the Authenticity of News using NLP</h4><div class="venue">Indian Patent <b>202221000671</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>AI and Wireless Based Smart Drug Prescription Management for Autonomous Drug Delivery System</h4><div class="venue">Indian Patent</div></div></div>
+  <div class="doc-item"><span class="doc-num">2021</span><div class="doc-body"><h4>ML &amp; Big Data-Based Cloud Computing Construction Assessment System for Android Applications</h4><div class="venue">Indian Patent <b>202141044813</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>ML Based Building Facial Emotion Detection Model Using CNN</h4><div class="venue">Indian Patent <b>202241025598</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Multiple Sensors-Based System for Detection of Breast Cancer Using CNN Machine Learning Model</h4><div class="venue">Indian Patent</div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Industry 4.0 Based ML and IoT for Observing and Safeguard the Energy Meter over Internet</h4><div class="venue">Indian Patent <b>202241026790</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Ambulatory Assistive Device for Visually Impaired Person Using AI with Assistance in Map Navigation</h4><div class="venue">Indian Patent <b>202211027079</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Multi-Agent Topology for an Energy-Efficient Building Structure with Artificial Intelligent</h4><div class="venue">Indian Patent <b>202241030964</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Classification of Diseases in Gloriosa Superba Plant Using Deep Learning Scheme</h4><div class="venue">Indian Patent <b>202241028705</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Facial Emotion Detection Using Semi-Supervised Modified Self Organizing Feature Map Neural Network</h4><div class="venue">Indian Patent <b>202221027213</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>System to Analysis of Advertisements on Online Video Sharing Platform for Digital Marketing Through ML</h4><div class="venue">Indian Patent</div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Designing a WSN Platform for Long Term Environmental Monitoring for IoT Applications</h4><div class="venue">Indian Patent <b>202241037755</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Method and Process to Improve the Digital Education System</h4><div class="venue">Indian Patent <b>202211042293</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>ML and AI Based Feedback System for Educational Institutions</h4><div class="venue">Indian Patent <b>202211042296</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Image Registration and Recognition of Brain Images Captured Using Multiple Modalities for Early Detection</h4><div class="venue">Indian Patent <b>202211042584</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Women Entrepreneurship Challenges, Planning and Strategy for Sustainable Growth in India</h4><div class="venue">Indian Patent <b>202211042576</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>IoT Based Patient Monitoring System Using Sensors for Two Primary Vital Signs</h4><div class="venue">Indian Patent <b>202211048061</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Development of an IoT Based Health Monitoring System for E-Health</h4><div class="venue">Indian Patent <b>202211048060</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>IoT Based Wearable Device to Monitor the Signs of Quarantined Remote Patients of COVID-19</h4><div class="venue">Indian Patent <b>202211048063</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>IoT Based Remote Patient Health Monitoring System</h4><div class="venue">Indian Patent <b>202211048059</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>IoT Based Health Monitoring &amp; Automated Predictive System to Confront COVID-19</h4><div class="venue">Indian Patent <b>202211048062</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Detection of Fake News Text Classification on COVID-19 Using Deep Learning Approaches</h4><div class="venue">Indian Patent <b>202211053246</b></div><div class="doc-links"><a href="certificates/patent-202211053246.jpg">View Filing →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Machine Learning Model to Identify Fake News for COVID-19 in Health Care System</h4><div class="venue">Indian Patent <b>202211053232</b></div><div class="doc-links"><a href="certificates/patent-202211053232.jpg">View Filing →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Detecting False Information in Medical and Health Care Domains</h4><div class="venue">Indian Patent <b>202211052606</b></div><div class="doc-links"><a href="certificates/patent-202211052606.jpg">View Filing →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Detection of False Medical Report Generated by MRI Machine of X-Ray Using ML Techniques</h4><div class="venue">Indian Patent <b>202211053949</b></div><div class="doc-links"><a href="certificates/patent-202211053949.jpg">View Filing →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Healthcare Misinformation Detection and Fact-Checking: A Novel Approach</h4><div class="venue">Indian Patent <b>202211055173</b></div><div class="doc-links"><a href="certificates/patent-202211055173.jpg">View Filing →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2022</span><div class="doc-body"><h4>Method for Assessing Value of a Post in a Social Media Gamification Platform</h4><div class="venue">Indian Patent <b>202231006716</b></div></div></div>
+  <div class="doc-item"><span class="doc-num">2023</span><div class="doc-body"><h4>IoT Based Humidity Monitoring System Using Machine Learning Approach in Agriculture Field</h4><div class="venue">Indian Patent <b>202341001498</b></div></div></div>
+
+  <div class="sub-title">Design Patent &amp; Copyrights</div>
+  <div class="doc-item"><span class="doc-num">◆</span><div class="doc-body"><h4>Design Patent — Granted Design</h4><div class="venue">Intellectual Property India</div><div class="doc-links"><a href="certificates/design-patent.jpg">View Document →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">©1</span><div class="doc-body"><h4>Human Robotic Interaction by Using Artificial Intelligence</h4><div class="venue">Copyright · 2021</div></div></div>
+  <div class="doc-item"><span class="doc-num">©2</span><div class="doc-body"><h4>Effect of Aluminum Nano Particles and Mechanical Properties of Medium Density Fiber</h4><div class="venue">Copyright · 2021</div></div></div>
+  <div class="doc-item"><span class="doc-num">©3</span><div class="doc-body"><h4>Secure Demand Side Management Using Machine Learning and IoT</h4><div class="venue">Copyright · 2021</div></div></div>
+</section>
+
+<!-- ================= BOOKS ================= -->
+<section id="books">
+  <h2 class="section-title">Books &amp; Book Chapters</h2>
+
+  <div class="sub-title">Authored Books</div>
+  <div class="doc-item"><span class="doc-num">B1</span><div class="doc-body"><h4>Medical Diagnosis Using Artificial Intelligence and Machine Learning Techniques</h4><div class="venue">2021</div><div class="doc-links"><a href="https://www.flipkart.com/medical-diagnosis-using-artificial-intelligence-machine-learning-techniques/p/itm9996af8cf8aad">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">B2</span><div class="doc-body"><h4>Introduction to Deep Learning</h4><div class="venue">2021</div><div class="doc-links"><a href="https://www.amazon.in/Introduction-Deep-Learning-Subba-Polamuri/dp/9394339213">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">B3</span><div class="doc-body"><h4>Machine Learning Using Python</h4><div class="venue">SIP International Publishers · 2022</div><div class="doc-links"><a href="https://sipinternationalpublishers.com/product-detail.php?PID=ODc0">View →</a></div></div></div>
+
+  <div class="sub-title">Book Chapters</div>
+  <div class="doc-item"><span class="doc-num">1</span><div class="doc-body"><h4>Introduction to Emotion Detection and Predictive Psychology in the Age of Technology</h4><div class="venue"><b>IGI Global</b> · 2023</div><div class="doc-links"><a href="https://www.igi-global.com/books/open-access/">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">2</span><div class="doc-body"><h4>Development of a Framework to Integrate Smart Home and Energy Operation Systems to Manage Energy Efficiency</h4><div class="venue"><b>Wiley</b> · 2023</div><div class="doc-links"><a href="https://onlinelibrary.wiley.com/">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">3</span><div class="doc-body"><h4>Investigating Role of IoT in the Development of Smart Application for Security Enhancement</h4><div class="venue"><b>Springer</b> · 2022</div><div class="doc-links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-04524-0_13">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">4</span><div class="doc-body"><h4>Cyber Security and Network Security</h4><div class="venue"><b>Wiley</b> · 2022</div><div class="doc-links"><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119812555.ch11">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">5</span><div class="doc-body"><h4>An Efficient Design and Comparison of Machine Learning Model for Diagnosis of Cardiovascular Disease</h4><div class="venue"><b>Bentham Books</b> · 2023</div><div class="doc-links"><a href="https://benthambooks.com/book/9789815136531/">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">6</span><div class="doc-body"><h4>Deep Learning-Based Regulation of Healthcare Efficiency and Medical Services</h4><div class="venue"><b>Bentham Books</b> · 2023</div><div class="doc-links"><a href="https://benthambooks.com/book/9789815136531/">View →</a></div></div></div>
+  <div class="doc-item"><span class="doc-num">7</span><div class="doc-body"><h4>Integrating IoT Based Security with Image Processing</h4><div class="venue"><b>Nova Publishers</b></div><div class="doc-links"><a href="https://novapublishers.com/shop/the-impact-of-thrust-technologies-on-image-processing/">View →</a></div></div></div>
 </section>
 
 <!-- ================= REPOSITORIES ================= -->
@@ -549,74 +694,122 @@
     </div>
 
   </div>
+
+  <div class="sub-title">Certificate Courses</div>
+  <ul class="plain-list">
+    <li><b>R Language Training</b> — Spoken Tutorial Project, IIT Bombay (MHRD, Govt. of India) · May 2020</li>
+    <li><b>Machine Learning Regression in Python</b> — LearnMall · May 2021</li>
+    <li><b>Hands-on LaTeX Software</b> — Dept. of Applied Science &amp; Humanities, PIEMR Indore · May 2020</li>
+    <li><b>PHP</b> — SoloLearn · Apr 2020</li>
+    <li><b>Java</b> — SoloLearn · Apr 2020</li>
+    <li><b>Intellectual Property Rights (IPR)</b> — Udemy · Feb 2023</li>
+    <li><b>TensorFlow for Deep Learning with Python</b> — Udemy · Feb 2023</li>
+  </ul>
 </section>
 
-<!-- ================= PATENTS ================= -->
-<section id="patents">
-  <h2 class="section-title">Patents &amp; Intellectual Property</h2>
-  <div class="cert-grid">
+<!-- ================= EXPERT LECTURES ================= -->
+<section id="lectures">
+  <h2 class="section-title">Expert Lectures &amp; Resource Person</h2>
+  <ul class="plain-list">
+    <li><b>Expert Talk on Machine Learning</b> — Sage University · 2023</li>
+    <li><b>Multivariate Analysis Trainer</b> — Prestige Institute of Management and Research, Indore · 2022</li>
+    <li><b>Core Java Trainer</b> — Govt. Maharani Laxmi Bai Girls PG College, Indore · 2022</li>
+    <li><b>International Webinar — "Scope of Employment after COVID-19 in Global Era"</b> — Navyug Arts &amp; Commerce College, Jabalpur · May 2020</li>
+    <li><b>International Webinar — "Aatm-Nirbhar Bharat and Possibilities of Employment"</b> — Govt. P.G. College, Bina · Jul 2020</li>
+  </ul>
+</section>
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>Design Patent</h3>
-        <div class="issuer">Intellectual Property India</div>
-        <div class="c-meta">Granted Design</div>
-        <a class="view" href="certificates/design-patent.jpg">View Document →</a>
-      </div>
+<!-- ================= FDP / CONFERENCES ================= -->
+<section id="fdp">
+  <h2 class="section-title">FDPs, Workshops &amp; Conferences</h2>
+
+  <details>
+    <summary>FDP / Workshops Attended (29)</summary>
+    <div class="details-body">
+      <ul class="plain-list">
+        <li><b>IoT &amp; Drone</b> — E &amp; ICT Academy, IIT Kanpur (MeitY) · 6 days · Feb–Mar 2023</li>
+        <li><b>Research Perspective on AI, ML, Data Science &amp; IoT</b> — K L University · 3 weeks · May–Jun 2021</li>
+        <li><b>Future and Challenges in Engineering and Technology</b> — Krishna Engineering College, Ghaziabad · May 2021</li>
+        <li><b>Theory Building &amp; Data Analysis in Research</b> — A2Z Edu Learning Hub · May 2021</li>
+        <li><b>Innovation and IPR</b> — IEEE AISSMS IOIT + Silver Oak University · May 2021</li>
+        <li><b>Online Research Methodology</b> — Prestige Institute of Management, Dewas · May 2021</li>
+        <li><b>Machine Learning for Wireless Communication</b> — IEEE ITS Bangalore · Jun 2021</li>
+        <li><b>Impact of Covid on Higher Education and Research Initiatives</b> — Sri Venkateshwara CET, Puducherry · May 2021</li>
+        <li><b>Exploring Entrepreneurship &amp; Startup Opportunities</b> — Sri Venkateshwara CET · Jul 2021</li>
+        <li><b>ML/DL using Colab and KNIME</b> — CMR Engineering College, Hyderabad · Jun 2021</li>
+        <li><b>Advance Teaching, Learning, Research Methodology and Innovations</b> — SFS College, Nagpur · Jun 2021</li>
+        <li><b>Multi Technologies</b> — MVSR Engineering College, Hyderabad · Jun–Jul 2021</li>
+        <li><b>Effective and Quality Research Writing</b> — Patrician College, Chennai · Jun 2021</li>
+        <li><b>Strategies for Effective Classroom Teaching</b> — Patrician College, Chennai · Jul–Aug 2021</li>
+        <li><b>Recent Advances in EV Technology (AICTE STTP)</b> — Matrusri Engineering College, Hyderabad · May 2021</li>
+        <li><b>Medical Image Processing — Phase I</b> — St. Martin's Engineering College, Secunderabad · Jun 2021</li>
+        <li><b>Medical Image Processing — Phase II</b> — St. Martin's Engineering College · May 2021</li>
+        <li><b>Literature and Humanity</b> — Reva University, Bengaluru · May 2021</li>
+        <li><b>Emerging Trends in Teaching and Technology</b> — SGTB Khalsa College, Jabalpur · May 2021</li>
+        <li><b>Examination-IDEA 2021</b> — Council of Examiners India + SkillSlate, Pune · Jun 2021</li>
+        <li><b>Tools and Technique for Excellent Doctoral Research</b> — Nagindas Khandwa College, Mumbai · May 2021</li>
+        <li><b>Research Methodology for Social Sciences</b> — Indian Institute of Management and Commerce · May 2021</li>
+        <li><b>Role of Nanotechnology in Current Scenario</b> — SLI International Webcasting · May 2021</li>
+        <li><b>Curriculum Review in Light of NEP 2020</b> — Institute of Management Studies, DAVV · Jul 2021</li>
+        <li><b>Child Centric Disaster Risk Reduction</b> — National Institute of Disaster Management, MHRD · Aug 2021</li>
+        <li><b>Educational Video Creation: E-Content Development</b> — Toshniwal College · May 2020</li>
+        <li><b>Data Science: Unfolding Layers of Knowledge</b> — Acropolis Institute, Indore · Nov 2020</li>
+        <li><b>National Examinations Transformation-2020</b> — Council of Examiners + SkillSlate · Aug 2020</li>
+        <li><b>Strategies &amp; Challenges in Higher Education during COVID-19</b> — Govt. Vidarbha Institute, Amravati · May 2020</li>
+      </ul>
     </div>
+  </details>
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>ML Model to Identify Fake News for COVID-19 in Health Care System</h3>
-        <div class="issuer">Indian Patent App. 202211053232</div>
-        <div class="c-meta">Filed 17/09/2022</div>
-        <a class="view" href="certificates/patent-202211053232.jpg">View Filing →</a>
-      </div>
+  <details>
+    <summary>Conferences / Seminars / Webinars Attended (19)</summary>
+    <div class="details-body">
+      <ul class="plain-list">
+        <li><b>IEEE — Enhancing Your Project Work and Research</b> — KMEA Engineering College, Kerala · May 2021</li>
+        <li><b>Evolutionary Learning and its Engineering Applications</b> — IEEE GSSS Institute, Mysuru · May 2021</li>
+        <li><b>Anti-virus Hardware: Exploring the New Domain in System Security</b> — IEEE CAS Bangalore · Jun 2021</li>
+        <li><b>Secrets in Your Handwriting</b> — Certified Handwriting Analyst · May 2021</li>
+        <li><b>IoT Based Monitoring Systems</b> — IEEE ITS Bangalore · May 2021</li>
+        <li><b>Indoor Localisation in Wireless Sensor Network</b> — IEEE ITS Bangalore · May 2021</li>
+        <li><b>Professionalism among Faculty Members in Higher Education</b> — Soundarya Institute, Bangalore Univ. · May 2021</li>
+        <li><b>Digital Devices: Safety &amp; Security</b> — Cognizance Academia · May 2021</li>
+        <li><b>Hands-on Training: Statistics using R</b> — KPR Institute of Engineering and Technology · May 2021</li>
+        <li><b>Machine Learning: The Beginning</b> — Military Institute of Science and Technology, Dhaka (IEEE) · May 2021</li>
+        <li><b>Machine Learning for Wireless Communication</b> — IEEE ITS Bangalore · Jun 2021</li>
+        <li><b>Advancements in Speech and Audio Quality Assessment</b> — IEEE ITS Bangalore · Jul 2021</li>
+        <li><b>Application of Grammar Systems to Cryptography</b> — St. Joseph's Institute of Technology, Chennai · Jun 2020</li>
+        <li><b>Impact of GST in Indian Economy</b> — Govt. Home Science PG College · Jul 2020</li>
+        <li><b>Minding Our Minds — Managing During the Pandemic</b> — M.B. Harris College / A.E. Kalsekar College · May 2020</li>
+        <li><b>National Conference</b> — Christian Eminent College, Indore · Mar 2019</li>
+        <li><b>National Conference</b> — Christian Eminent College, Indore · Mar 2017</li>
+        <li><b>National Conference</b> — Christian Eminent College, Indore · Mar 2015</li>
+        <li><b>National Conference</b> — Christian Eminent College, Indore · Mar 2013</li>
+      </ul>
     </div>
+  </details>
+</section>
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>Healthcare Misinformation Detection and Fact-Checking: A Novel Approach</h3>
-        <div class="issuer">Indian Patent App. 202211055173</div>
-        <div class="c-meta">Filed 27/09/2022</div>
-        <a class="view" href="certificates/patent-202211055173.jpg">View Filing →</a>
-      </div>
-    </div>
+<!-- ================= AWARDS & MEMBERSHIPS ================= -->
+<section id="awards">
+  <h2 class="section-title">Awards &amp; Memberships</h2>
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>Detection of False Medical Reports Generated by MRI / X-Ray Using ML</h3>
-        <div class="issuer">Indian Patent App. 202211053949</div>
-        <div class="c-meta">Filed 21/09/2022</div>
-        <a class="view" href="certificates/patent-202211053949.jpg">View Filing →</a>
-      </div>
-    </div>
+  <div class="sub-title">Awards</div>
+  <ul class="plain-list">
+    <li><b>Young Researcher Award</b> — Maa Shakumbari Trust, Greater Noida, U.P.</li>
+    <li><b>Environmental Protection Award</b> — Global Foundation of Research and Development &amp; DAVV, Indore</li>
+  </ul>
 
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>Detection of Fake News Text Classification on COVID-19 Using Deep Learning</h3>
-        <div class="issuer">Indian Patent App. 202211053246</div>
-        <div class="c-meta">Filed 17/09/2022</div>
-        <a class="view" href="certificates/patent-202211053246.jpg">View Filing →</a>
-      </div>
-    </div>
-
-    <div class="cert-card">
-      <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div>
-        <h3>Detecting False Information in Medical and Health Care Domains</h3>
-        <div class="issuer">Indian Patent App. 202211052606</div>
-        <div class="c-meta">Filed 15/09/2022</div>
-        <a class="view" href="certificates/patent-202211052606.jpg">View Filing →</a>
-      </div>
-    </div>
-
-  </div>
+  <div class="sub-title">Professional Memberships &amp; Editorial Roles</div>
+  <ul class="plain-list">
+    <li>Lifetime Member — <b>Excel Research Management Association</b></li>
+    <li>Technical Program Committee Member — <b>ICPCT IEEE International Conference</b></li>
+    <li>Lifetime Member — <b>International Association of Research and Developed Organization (IARDO)</b></li>
+    <li>Reviewer Board Member — <b>Machine Learning Research</b></li>
+    <li>Reviewer Member — <b>IJERT</b> · <b>IJATCA</b> · <b>IJCSEIT</b> · <b>JETIR</b></li>
+    <li>Member — <b>Asia-Pacific Artificial Intelligence Association (APAIA)</b></li>
+    <li>Editorial Member — <b>Int'l Journal of Recent and Innovation Trends</b></li>
+    <li>Editorial Board Member — <b>SI International Journal of Artificial Intelligence (SIAI)</b></li>
+    <li>Member — <b>IAENG</b> · IJARSE · IJIRSE · IJCRM · IJSTM · IJEEE</li>
+  </ul>
 </section>
 
 <footer id="contact">
